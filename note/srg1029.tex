@@ -1,0 +1,197 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amssymb,amsmath,mathtools}
+\usepackage{booktabs}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\srg}{srg}
+\DeclareMathOperator{\Aut}{Aut}
+
+\title[Strongly regular graphs on 1029 and 1030 vertices]{Strongly regular graphs with parameters
+$(1029,500,235,250)$, $(1030,490,225,240)$ and $(1030,525,260,275)$}
+\author{Dylan Plummer}
+\date{24 November 2026}
+
+\begin{document}
+
+\begin{abstract}
+We construct a strongly regular graph with parameters $(1029,500,235,250)$ from eight relabellings of the
+Kneser graph $KG(7,2)$ placed on the eight parallel classes of $AG(2,7)$. The proof is a two-line eigenvalue
+computation once a finite balance condition on the labellings is checked. The graph is a Cayley graph of a
+nonabelian group of order $1029$ and has $k=2\mu$, so it extends to a regular two-graph on $1030$ points. Switching
+with respect to its Hoffman cocliques and its Delsarte cliques gives strongly regular graphs with parameters
+$(1030,490,225,240)$ and $(1030,525,260,275)$. All of these parameter sets, and their complements, were listed as
+open in Brouwer's table.
+\end{abstract}
+
+\maketitle
+
+\section{The construction}
+
+Let $E=\binom{\{0,\dots,6\}}{2}$ be the $21$ edges of $K_7$, numbered $0,\dots,20$ in lexicographic order, and let
+\[
+\pi = (0,1,7,3,18,14,20,19,17,2,8,5,16,6,9,12,13,15,11,4,10)
+\]
+be the permutation of $E$ given by $e\mapsto \pi(e)$ on these indices. For $t\in\F_7$ put
+$L_t(e)=\pi(e-t)$, where $e-t$ translates both endpoints, and put $L_\infty(e)=e$. The eight labellings are indexed by
+the slopes $t\in\F_7\cup\{\infty\}$ of lines of $AG(2,7)$.
+
+\begin{lemma}[balance]\label{lem:balance}
+For any two distinct $e,f\in E$, exactly four of the eight pairs $L_t(e),L_t(f)$ are intersecting $2$-sets and four
+are disjoint. Equivalently, if $K_t$ is the disjointness graph of $L_t$ (a copy of $KG(7,2)$), then
+$\sum_t K_t = 4(J-I)$.
+\end{lemma}
+
+This is a finite check on $210$ pairs. Note $8\cdot 10=4\cdot 20$, so the degrees are consistent. The permutation $\pi$
+commutes with $e\mapsto 2e$, and was found by an exhaustive search over such permutations
+(\texttt{code/fano\_starter.cpp}, which finds $16$ starters).
+
+\begin{theorem}\label{thm:main}
+Let $\Gamma$ have vertex set $E\times\F_7^2$, with $(e,z)\sim(f,w)$ if and only if $e\neq f$ and either $z=w$, or
+$z\neq w$ and $L_t(e)\cap L_t(f)=\emptyset$, where $t$ is the slope of $w-z$. Then $\Gamma$ is strongly regular
+with parameters $(1029,500,235,250)$ and spectrum $500^1,10^{720},(-25)^{308}$.
+\end{theorem}
+
+\begin{proof}
+For a slope $t$ let $P_t$ be the adjacency matrix of the graph on $\F_7^2$ joining $z,w$ when $w-z$ is a nonzero
+vector of slope $t$. Then
+\[
+A(\Gamma) = (J-I)\otimes I + \sum_t K_t\otimes P_t .
+\]
+The $P_t$ commute and are diagonalized by the characters of $\F_7^2$. The trivial character gives $P_t=6$ for every
+$t$, and the block $(J-I)+6\sum_tK_t = 25(J-I)$, with eigenvalues $500^1$ and $(-25)^{20}$. A nontrivial character is
+trivial on exactly one line $\ell$, so it gives $P_\ell=6$ and $P_t=-1$ for $t\neq\ell$. The block is then
+\[
+(J-I) - \sum_{t\neq \ell}K_t + 6K_\ell = (J-I) - 4(J-I) + 7K_\ell = -3(J-I)+7K_\ell .
+\]
+Since $K_\ell\cong KG(7,2)$ has spectrum $10^1,1^{14},(-4)^6$, this block has eigenvalues $-60+70=10$ on the all-ones
+vector, and $3+7=10$, $3-28=-25$ on its orthogonal complement. Summing over the $48$ nontrivial characters gives
+$500^1,10^{720},(-25)^{308}$. A connected regular graph with exactly two eigenvalues other than its degree is
+strongly regular; from $(A-10I)(A+25I)=250J$ we get $\lambda=235$, $\mu=250$.
+\end{proof}
+
+\section{Structure}
+
+\begin{proposition}\label{prop:aut}
+\begin{enumerate}
+\item For $a,b,c\in\F_7$ and $s\in\{1,2,4\}$ the maps $i\mapsto si+c$ on symbols and $(x,y)\mapsto(x+a,sy+cx+b)$ on
+the plane are automorphisms of $\Gamma$, and they form a group acting regularly on the vertices. It is the group
+$\mathrm{UT}_3(7)\rtimes C_3=\mathrm{SmallGroup}(1029,13)$, so $\Gamma$ is a Cayley graph of a nonabelian group. The
+connection set is not closed under conjugation.
+\item $\Aut(\Gamma)=\F_7^2\rtimes\bigl((C_7\rtimes C_3)\times C_6\bigr)$ has order $6174$; the extra $C_6$ consists of
+the scalings $(x,y)\mapsto(ux,uy)$. This order was computed by both bliss and nauty.
+\item The $21$ label classes $\{e\}\times\F_7^2$ are cocliques of size $49$, meeting the Hoffman bound, and the $49$
+point classes $E\times\{z\}$ are cliques of size $21$, meeting the Delsarte bound. Every vertex has exactly $25$
+neighbors in each label class other than its own, and exactly $10$ in each point class other than its own.
+\item The point classes are the only $21$-cliques: each vertex lies in exactly one. In particular $\Gamma$ is not the
+collinearity graph of a partial geometry $pg(20,24,10)$.
+\end{enumerate}
+\end{proposition}
+
+The neighbor counts in (3) follow from the construction: a vertex $(e,z)$ has one neighbor in each other label class
+at displacement $0$, and the balance lemma gives four slopes with disjoint labels, each contributing $6$ points. The
+count $10$ is forced for Delsarte cliques. Part (4) was checked by computing all maximum cliques in the neighborhood
+of a vertex.
+
+\section{The regular two-graph on 1030 points}
+
+Because $k=2\mu$, adding an isolated vertex $\infty$ to $\Gamma$ gives a graph whose Seidel matrix has spectrum
+$49^{309},(-21)^{721}$. Its switching class is therefore a regular two-graph $\Omega$ on $1030$ points. Its
+automorphism group has order $6174$ and fixes $\infty$.
+
+\begin{theorem}\label{thm:1030}
+Let $Y\subseteq V(\Gamma)$ be either a union of $10$ label classes or a union of $25$ point classes. Switching
+$\Gamma\cup\{\infty\}$ with respect to $Y$ gives a strongly regular graph with parameters $(1030,490,225,240)$ in the first
+case and $(1030,525,260,275)$ in the second. Their complements have parameters $(1030,539,288,275)$ and
+$(1030,504,253,240)$.
+\end{theorem}
+
+\begin{proof}
+A regular graph in the switching class of a regular two-graph is strongly regular, so it suffices to check regularity.
+Let $Y$ be $10$ label classes, and use Proposition~\ref{prop:aut}(3). A vertex in $Y$ keeps $500-11\cdot25$
+neighbors, gains $11\cdot 24$ vertices of the other label classes, and gains $\infty$, for degree $490$. A vertex outside
+$Y$ keeps $500-250$ and gains $490-250$, for degree $490$. Finally $\infty$ gains $|Y|=490$. Now let $Y$ be $25$ point
+classes. A vertex in $Y$ has degree $500-240+(24\cdot 21-240)+1=525$, a vertex outside $Y$ has degree
+$500-250+(525-250)=525$, and $\infty$ has degree $|Y|=525$.
+\end{proof}
+
+The descendant of $\Omega$ at a vertex $v\neq\infty$ is a second $\srg(1029,500,235,250)$. It is not isomorphic to
+$\Gamma$, and its automorphism group has order $6$, the stabilizer of $v$. The two members given in \texttt{graphs/}
+have automorphism groups of orders $294$ (degree $490$) and $7$ (degree $525$). Different choices of $Y$ give many
+graphs, and we have not classified them.
+
+\section{The template}
+
+The proof of Theorem~\ref{thm:main} uses only three facts: $\sum_t K_t$ is a multiple of $J-I$, the $K_t$ are
+cospectral regular graphs, and the plane is $AG(2,Q)$. Let $M_t=K_t+\beta I$ with $\beta\in\{0,1\}$, let the fiber graph be
+$\alpha(J-I)$ with $\alpha\in\{0,1\}$, and suppose $\sum_t K_t=c(J-I)$, with $K_t$ of degree $k$ and restricted
+eigenvalues $r,s$. The same calculation shows that the graph is strongly regular if and only if the numbers
+\[
+-\alpha+(Q-1)(\gamma-c),\quad (\alpha-c)(n-1)-\gamma+Q(k+\beta),\quad c-\alpha-\gamma+Q(r+\beta),\quad c-\alpha-\gamma+Q(s+\beta)
+\]
+take only two values, where $\gamma=(Q+1)\beta$. The layout of an affine design with a graph on each parallel class is
+the same as in the Wallis--Fon-Der-Flaass constructions and Muzychuk's generalization~\cite{Muz07}. Here, however,
+the $Q+1$ graphs are bound together by the balance condition rather than by arbitrary bijections. We did not find
+$(1029,500,235,250)$ among the published families, and Brouwer's table listed it as open on 24 November 2026.
+
+Over all known strongly regular $K_t$ with $nQ^2\le 1300$, the open rows reached are:
+\begin{center}\small
+\begin{tabular}{p{0.2\textwidth}p{0.47\textwidth}p{0.25\textwidth}}
+\toprule
+row & ingredient & status \\
+\midrule
+$(1029,500,235,250)$ & $8$ copies of $KG(7,2)$, $Q=7$ & this note \\
+$(189,88,37,44)$ & $4$ copies of $T(7)$, each pair meeting in exactly $2$ copies, $Q=3$ & search running \\
+$(576,245,112,98)$ & $5$ copies of $T(9)$, each pair meeting in exactly $2$ copies, $Q=4$ & search running \\
+$(640,315,170,140)$ & $9$ splits of $10$ points into $5+5$, $Q=8$ & impossible: Hadamard matrix of order $10$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The template also reproduces known rows as controls. With $T(m)$, $Q=m$ and $m+1$ labellings in which each pair meets
+exactly $4$ times, it gives $(96,20,4,4)$ for $m=4$ (a one-factorization of $K_6$), $(250,81,24,27)$ for $m=5$
+(found again by CP-SAT in under a second), and the present graph for $m=7$.
+
+\section{Data and verification}
+
+\begin{center}\small
+\begin{tabular}{p{0.5\textwidth}p{0.42\textwidth}}
+\toprule
+file (\texttt{graphs/}) & content \\
+\midrule
+\texttt{srg1029\_500\_235\_250.g6} & $\Gamma$, vertex $49e+7x+y$ \\
+\texttt{connection\_set.tsv} & the $500$ elements of the connection set in coordinates $(a,b,c,s)$ \\
+\texttt{srg1029\_500\_235\_250\_second\_descendant.g6} & descendant of $\Omega$ at vertex $0$ \\
+\texttt{srg1030\_490\_225\_240.g6} & switching on label classes $0$--$9$ \\
+\texttt{srg1030\_525\_260\_275.g6} & switching on points $0$--$24$ \\
+\texttt{srg1030\_504\_253\_240.g6} & complement of the previous graph \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\texttt{verify\_all.sh} checks $A^2=kI+\lambda A+\mu(J-I-A)$ on all pairs for every file. It also rebuilds $\Gamma$
+from $\pi$ and reruns the pure-Python audit, which reconstructs all neighborhoods from the connection set by group
+multiplication. Finally it regenerates the switched graphs and compares them with the stored files. Three
+reconstructions of $\Gamma$ were made independently, from the displayed permutation alone, and they agree.
+
+\subsection*{Use of AI}
+AI assistants were used for the search and verification programs and a first draft of the text. Specifically, the
+construction was proposed by GPT-6.2 Astra and further audited by Claude Opus 5.5, which the author worked with to
+draft the first version of this note. The author has verified and finalized all results and text independently.
+
+\begin{thebibliography}{9}
+\bibitem{BrTab} A.~E.~Brouwer, Parameters of strongly regular graphs,
+\url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}.
+\bibitem{Muz07} M.~Muzychuk, A generalization of Wallis--Fon-Der-Flaass construction of strongly regular graphs,
+\emph{J. Algebraic Combin.} 25 (2007) 169--187.
+\end{thebibliography}
+
+\end{document}
