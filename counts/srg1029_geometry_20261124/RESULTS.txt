@@ -1,0 +1,290 @@
+Two 1030-vertex SRG rows from the 1029-vertex construction
+========================================================
+
+The affine-plane construction also gives SRG(1030,490,225,240) and
+SRG(1030,504,253,240). Both are marked open in Brouwer's table.
+https://aeb.win.tue.nl/graphs/srg/srgtab1001-1050.html
+The companion files include an explicit graph6 for each and the
+degree-525 complement of the second. extensions.py independently decodes
+each export and checks every vertex degree and all 529935 unordered pairs.
+The original construction and the 21-symbol starter are in
+../srg1029_construction_20261124/PROOF.txt.
+
+1. Two equitable partitions give the two regular switchings
+------------------------------------------------------------
+
+Write the original vertex set as (e,z), e one of the 21 edges of K7 and
+z a point of the 49-point affine plane. Put S=J-I-2A and border S with an
+extra vertex infinity with diagonal zero and all other entries +1 in its
+row and column. The resulting Seidel matrix B has eigenvalues 49 and -21.
+Indeed the unbordered constant eigenvalue of S is 28, the two restricted
+eigenvalues are 49 and -21, and bordering the constant direction gives
+the polynomial x^2-28x-1029=(x-49)(x+21).
+
+A sign vector (x,1) that is an eigenvector of B gives a regular graph:
+conjugate B by its diagonal signs and take the negative entries as edges.
+There are two direct ways to get such a vector.
+
+* Take x negative on any 10 complete edge fibres and positive on the
+  other 11. The adjacency quotient on the 21 fibres is 25(J-I), so S
+  acts there as 49I-J. The 21 signs sum to 1, their 1029 entries sum
+  to 49, and (x,1) is a 49-eigenvector. This gives degree 490.
+* Take x negative on any 25 complete plane-point layers and positive on
+  the other 24. The adjacency quotient on the 49 layers is 10J+10I.
+  A vertex has 20 neighbours in its own layer and 10 in each other
+  layer. Thus S acts there as J-21I. The 49 signs sum to -1, their
+  1029 entries sum to -21, and (x,1) is a -21-eigenvector. This gives
+  degree 525, or 504 after complementation.
+
+The restricted adjacency eigenvalues before complementation are 10 and
+-25 in both cases. Therefore mu=k-250 and lambda=mu-15, yielding
+(1030,490,225,240) and (1030,525,260,275). Complementation gives
+(1030,539,288,275) and (1030,504,253,240), respectively.
+
+2. Classification of maximum cliques and the partial-geometry question
+-----------------------------------------------------------------------
+
+In any balanced eight-labelling construction above, the 49 sets C_z
+consisting of all (e,z) at fixed z are exactly the maximum cliques.
+Each has size 21. The edge fibres are independent, so no clique can
+contain more than 21 vertices. In particular a maximum clique consists
+of precisely one vertex (e,z_e) in each fibre.
+
+First, any vertex outside a 21-clique C has exactly 10 neighbours in C.
+For the 1008 exterior vertices the sum of these neighbour counts is
+21(500-20)=10080. Their second factorial moment is
+21*20*(235-19)=90720. This gives variance zero. Equivalently
+A 1_C = 10*1 + 10*1_C.
+
+Fix a direction d and one of its seven affine lines l. Let u_e indicate
+z_e in l and K be the adjacency matrix of the Kneser graph for direction
+d. Sum the last identity over the seven positions (e,z), z in l, for
+each fixed e. For a clique position on l the matrix of contributions is
+(J-I)+6K. For a position outside l, its seven differences to l run
+through all directions other than d once, giving 4(J-I)-K. Therefore
+  70*1 + [-3(J-I)+7K]u = 70*1 + 10u.
+Let N be the 21 by 7 edge-symbol incidence matrix of labelling d.
+K=J+I-NN^T gives 7NN^T u=4Ju. Every pair of distinct symbols has the
+same sum of its two entries of N^T u; hence N^T u is constant. Thus on
+each nonempty affine line the chosen edges, in that direction's
+labelling, form a regular graph on all seven symbols. Its valency is
+positive and even. Its edge count is a multiple of seven.
+
+If a line contains two or more distinct occupied plane points, the sets
+of symbols used at distinct points are disjoint: every cross-point pair
+of chosen edges must be disjoint in this direction. The regular graph
+therefore splits across these points. Valency at least 4 would require
+at least five symbols at each of two points. Valency 2 forces exactly
+two occupied points, carrying disjoint cycles of lengths 3 and 4. In a
+nonconstant clique, every occupied point lies on a line shared with
+another, so each would carry three or four clique vertices. There would
+be at most seven occupied points in total. Through an occupied point
+there are eight directions, so some line contains it alone. This line
+would carry three or four edges, contrary to divisibility by seven.
+
+It follows that every maximum clique is C_z. A pg(20,24,10) would require
+25 lines of size 21 through each vertex; the graph has exactly one.
+It cannot be the point graph of this partial geometry. These parameters
+determine the putative partial geometry uniquely, since its negative
+restricted eigenvalue would be -(t+1). Existence of a different graph
+that is a point graph of pg(20,24,10) remains open under this argument.
+The original graph has omega=chi=21 and independence number 49, since
+the clique partition and the independent fibre partition meet in single
+vertices.
+
+3. Recovering the affine plane from the ordinary graph
+------------------------------------------------------
+
+The maximum cliques identify the 49 plane points intrinsically. Within
+C_z, the number of common neighbours of two vertices in another clique
+C_w is six or three according as their labels in direction zw intersect
+or are disjoint. This recovers the triangular graph T_d for that
+direction on C_z. In all the cyclic starters considered here the eight
+T_d are distinct. The seven finite directions are permuted cyclically,
+so a repetition among them would make all seven identical, contradicting
+the four-intersection balance. The infinity schedule is fixed by that
+cycle, so equality with it is also impossible.
+
+For fixed z, two cliques C_w and C_v give identical triangular graphs
+on C_z exactly when z,w,v are collinear. Thus any graph isomorphism
+induces an affine-plane isomorphism. Its action on directions is in
+PGL(2,7). The label permutation on C_z equals that on C_w: both carry
+the recovered Kneser matrix in direction zw to the target one, and they
+also carry the bipartite matrix between C_z and C_w to that same target
+matrix. The Kneser matrix is invertible (its eigenvalues are 10,1,-4),
+so cancellation gives equality. Conversely any one common label
+permutation and compatible affine-plane permutation give an isomorphism.
+
+4. Finite starter family and isomorphism audit
+----------------------------------------------
+
+Keep the infinity labelling standard, let translations develop the seven
+finite schedules from one labelling, and require that the base edge
+permutation commute with multiplication by 2 on F7. The multiplier has
+seven 3-cycles on the edge objects. There are 7!*3^7 equivariant edge
+labellings before normalizing, and the centralizer of the multiplier on
+the seven symbols has order 18 and acts freely. The complete enumeration
+of 612360 normalized labellings gives 16 balanced ones. In the original
+direction order these realize eight nonisomorphic graphs.
+
+Allow arbitrary assignment of the eight resulting schedules to the eight
+directions. PGL(2,7) has order 336 so 8!/336=120 representatives per
+starter suffice. Labelled-to-unlabelled reduction of the 16*120 instances
+gives exactly 80 graph isomorphism classes. Their full automorphism group
+orders are 294 (32 classes), 882 (40 classes), 6174 (8 classes). These
+counts exhaust the explicitly described symmetry restriction and subsequent
+direction permutations. Other balanced labellings may exist.
+
+classify_schedules.py uses a coloured auxiliary graph. Its five sorts are
+the 21 edge objects, 8 directions, 56 six-object stars, 49 plane points
+and 56 affine lines. A direction is joined to its seven stars and to its
+seven lines. Stars are joined to their objects; lines to their points.
+The seven stars of each triangular graph are intrinsic (the maximum
+six-cliques of T(7)), so the reconstruction in section 3 proves
+equivalence with isomorphism of the uncoloured 1029-vertex graphs.
+schedules.tsv records every assignment and its class. The multi-graph6
+file srg1029_affine_80.g6 stores one ordinary graph per line, in class
+order. export_family.py checks the common-neighbour counts for each of the
+21 representatives of the translation orbits against every vertex. The
+four-clique counts per vertex alone distinguish 79 of the 80 classes.
+
+5. Descendants and exact enumeration inside the two-graphs
+----------------------------------------------------------
+
+Switching preserves the parity of edge counts on triples. A two-graph is
+specified here by its odd triples. Its descendant at a point q is obtained
+by switching until q is isolated, then deleting q. This defines a labelled
+graph without any further choice. Its isomorphism type distinguishes
+orbits of the two-graph group: any isomorphism of two such descendants
+extends to an isomorphism of the two-graphs by restoring the isolated
+points and undoing the switches. This holds also for descendants of
+different two-graphs. Each of the bordered Seidel matrices gives regular
+descendants of the original parameter set at every point. Indeed isolating
+q by switching makes its Seidel row all +1. From B^2=28B+1029I the
+remaining block has row sum 28 and square 28S+1029I-J, proving the claim.
+
+For the original Cayley graph there are 2078172 four-cliques through
+each vertex. In the descendant at an old vertex one finds vertices with
+2079064 and 2077854 four-cliques. The two descendants are inequivalent.
+The two-graph group fixes infinity and thus equals the original graph
+group of order 6174, transitive on the other points. There are exactly
+two descendants up to isomorphism, with automorphism orders 6174 and 6.
+In any descendant at an old vertex q the surviving point infinity lies
+on only one 21-clique: a clique of this kind corresponds to a 22-subset
+of all-odd triples containing infinity and q. Removing infinity gives
+exactly a maximum clique in the original graph through q. Thus these
+descendants are also nongeometric.
+
+Any isomorphism between two regular switchings of a fixed two-graph
+preserves its odd triples. For this family the two-graph group will be
+seen to fix infinity. Normalize the signs there to +1. A two-graph
+automorphism then acts by an ordinary automorphism of the original graph,
+and two switchings are isomorphic exactly when their sign subsets are in
+the same orbit. Indeed on a complete off-diagonal sign matrix, a diagonal
+switch producing the same matrix must be constant. Sign normalization
+eliminates this global ambiguity.
+
+For the original Cayley graph the edge action is regular of order 21.
+No nonidentity element can stabilize a 10-subset: its cycles have
+constant nontrivial length 3 or 7. This gives binom(21,10)/21=16796
+nonisomorphic degree-490 graphs. The affine action on 49 positions is
+faithful of order 6174. Burnside on 24-subsets gives 10237362204
+nonisomorphic degree-525 graphs (and just as many degree-504 complements).
+switch_classes.out records the cycle types, their multiplicities and their
+fixed-subset counts. The latter are coefficients of the product of
+(1+x^l) over cycles of length l. The two choices of cuts above need not
+exhaust all regular switchings.
+
+6. Distinguishing all 80 two-graphs and counting the resulting graphs
+---------------------------------------------------------------------
+
+For two distinct points p,q of a two-graph let h(p,q) be the number of
+five-element subsets containing p,q for which all ten triples are odd.
+In the descendant at p, this is exactly the number of four-cliques through
+q. The equality follows by isolating p: an odd triple involving p is
+then equivalent to adjacency of its other two points. The other triples
+in a clique are automatically odd.
+
+The h(infinity,q) values over all 80 affine seeds form a set of 341
+integers. This set is computed in affine_audit.tsv; checking one point per
+edge fibre suffices by translation symmetry. For each orbit representative
+q of the finite vertices in each of the 80 two-graphs, two_graphs.py
+finds a point p for which h(q,p) lies outside that set. The 960 triples
+of point indices and counts are in pivot_certificates.tsv. The full
+affine seed group orbits on points are its object orbits, because plane
+translations belong to the group. Thus the point all of whose h values
+belong to the set is uniquely infinity in every two-graph under study.
+They are 80 inequivalent two-graphs: any isomorphism would preserve
+infinity and give an isomorphism of affine seeds. It also follows that
+all 1030-vertex ordinary graphs produced here have a distinguished fixed
+vertex under their full automorphism group.
+
+For each two-graph, the number of inequivalent descendants equals one
+plus the number of finite vertex orbits. The two regular switching counts
+are the orbit counts of 10-subsets of edge indices and 24-subsets of plane
+positions. The computation uses the actual induced permutation groups
+on the respective sets, with Burnside as in section 5. Since different
+two-graphs cannot yield isomorphic regular graphs or descendants, all
+rows below add without overlap.
+
+  full seed   number of    descendants      490-regular       525-regular
+  group order seeds       per seed         per seed          per seed
+  294         32          22               352716            214984479560
+  882         40           8               117572             71661499216
+  6174         8           2                16796             10237362204
+
+The totals are 1040 nonisomorphic SRG(1029,500,235,250), 16124160
+nonisomorphic SRG(1030,490,225,240) and 9827862212192 nonisomorphic
+SRG(1030,504,253,240) by complementing the degree-525 family. These
+counts are exact for the specified descendant and switching constructions
+and lower bounds for the full parameter sets. All 1040 descendants are
+nongeometric by sections 2 and 5.
+
+7. Equiangular lines
+--------------------
+
+Each of these 80 two-graphs gives 1030 equiangular lines in R^309. Its
+unit Gram matrix is I+B/21. The multiplicities of 49 and -21 in B are
+309 and 721, from the trace. Hence the Gram matrix has just one nonzero
+eigenvalue, 10/3, and every off-diagonal inner product has magnitude 1/21.
+The complementary unit Gram matrix I-B/49 similarly has rank 721 and
+common absolute inner product 1/49. The 80 line systems at each dimension
+are inequivalent under orthogonal transformations and relabellings, since
+equivalence of lines allows exactly the sign changes and permutations of
+the Gram matrix that preserve the two-graph. At either fixed angle they
+attain the relative bound: for N unit vectors in R^d with common absolute
+inner product alpha, (trace G)^2 <= d trace(G^2) gives
+N <= d(1-alpha^2)/(1-d alpha^2) when d alpha^2 < 1. This is a fixed-angle
+optimality statement.
+
+8. Reproduction
+---------------
+
+Use Python with NumPy and pynauty, and a C++20 compiler for the starter
+enumeration. The reproducibility archive includes the companion source
+directory in the relative layout expected by the scripts. In the
+srg1029_geometry_20261124 directory run
+
+  g++ -std=c++20 -O3 ../srg1029_construction_20261124/fano_starter.cpp -o /tmp/starter1029
+  /tmp/starter1029 --all > starters.txt
+  python extensions.py
+  python classify_schedules.py
+  python export_family.py
+  python switch_classes.py
+  python two_graphs.py
+  python audit_counts.py
+
+Class numbers in the catalogue and both count certificates start at 1.
+Vertex numbers start at 0; infinity has index 1029 before deletion.
+
+generate_member.py produces individual graph6 witnesses without enumerating
+a family. For example, in the same directory:
+
+  python generate_member.py 1 sample490.g6 --fibres 0,1,2,3,4,5,6,7,8,9
+  python generate_member.py 1 second1029.g6 --pivot 0
+
+Use --positions with a comma-separated list of 25 plane positions for a
+degree-525 graph, and add --complement to obtain degree 504. The vertex
+index is 49e+7x+y. Using --pivot 1029 returns the affine seed; the pivot
+indices in pivot_certificates.tsv give representatives for all other
+descendants. These conventions reconstruct all members counted above.

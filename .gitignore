@@ -1,4 +1,4 @@
 __pycache__/
-*.aux
-*.log
-*.out
+note/*.aux
+note/*.log
+note/*.out

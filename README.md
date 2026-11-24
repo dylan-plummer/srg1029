@@ -10,7 +10,16 @@ This repository contains graphs, code and a short note (`note/srg1029.pdf`) for 
 | srg(1029, 500, 235, 250) and complement (1029, 528, 277, 264) | open (`?`) | a Cayley graph on SmallGroup(1029,13), plus a second, non-isomorphic graph |
 | srg(1030, 490, 225, 240) and complement (1030, 539, 288, 275) | open (`?`) | switching of the regular two-graph |
 | srg(1030, 525, 260, 275) and complement (1030, 504, 253, 240) | open (`?`) | switching of the regular two-graph |
-| regular two-graph on 1030 points | new (its existence was equivalent to the 1029 row) | Seidel spectrum 49^309, (−21)^721 |
+| regular two-graph on 1030 points | new (its existence was equivalent to the 1029 row) | Seidel spectrum 49^309, (−21)^721; 80 inequivalent ones |
+
+Lower bounds on the number of non-isomorphic graphs (exact counts for the constructions in Section 4 of the note;
+complements counted once):
+
+| parameters | class switchings | mixed switchings | total |
+|---|---|---|---|
+| (1029, 500, 235, 250) | descendants of 80 two-graphs | | 1,040 |
+| (1030, 490, 225, 240) | 16,124,160 | 42,094,080 | 58,218,240 |
+| (1030, 504, 253, 240) | 9,827,862,212,192 | 110,235,112,869,600 | 120,062,975,081,792 |
 
 ## Construction
 
@@ -38,13 +47,20 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
   - Switching on any 10 label classes gives srg(1030,490,225,240). Switching on any 25 point classes gives
     srg(1030,525,260,275).
   - The descendant of Ω at an ordinary point is a second srg(1029,500,235,250), with |Aut| = 6.
-- **Template.**
-  - The same construction with other balanced families of graphs on the parallel classes reaches only three other
-    open rows with v ≤ 1300:
-    - (189,88,37,44): 4 copies of T(7);
-    - (576,245,112,98): 5 copies of T(9);
-    - (640,315,170,140): impossible, since it would need a Hadamard matrix of order 10.
-  - It reproduces (96,20,4,4) and (250,81,24,27) as controls (`code/tdecomp.py`).
+- **Counts.**
+  - The 16 starters, with their eight labellings assigned to the slopes in any order, give 80 non-isomorphic seed
+    graphs (|Aut| 294, 882 or 6174) and 80 inequivalent two-graphs.
+  - In every one of them, ∞ is determined intrinsically by 5-set counts, so the switchings and descendants of
+    different seeds never coincide.
+  - Within a seed, Burnside's lemma on the seed group counts them exactly.
+  - "Mixed" switchings vary in both coordinates and add many more graphs (Section 4 of the note).
+- **Template.** The construction is one case of a general recipe: Q+1 cospectral SRGs on the parallel classes of
+  AG(2,Q), with their sum a multiple of J−I.
+  - A projection (fusion-frame) argument shows hd = n−1 or hd−(n−1) ≥ d for each restricted multiplicity d.
+  - This kills the template for (189,88,37,44) and (576,245,112,98). The table rows themselves stay open.
+  - (640,315,170,140) would need a Hadamard matrix of order 10.
+  - The open template targets with v ≤ 1300 are (416,165,64,66), from five srg(26,10,3,4), and (576,225,84,90), from
+    five srg(36,14,4,6). Symmetric searches for both found nothing.
 
 ## Files
 
@@ -58,6 +74,10 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
 - `code/switchings.py`: rebuilds the two-graph members and the second descendant.
 - `code/verify_srg.py`: the generic all-pairs verifier.
 - `code/tdecomp.py`: CP-SAT search for balanced families of copies of T(m).
+- `counts/`: the counting scripts, certificates and outputs as run. Run `audit_counts.py` in
+  `counts/srg1029_geometry_20261124` and `mixed_orbits.py` in `counts/srg1029_transfers_20261124`. Also includes the
+  80 seed graphs (`counts/srg1029_geometry_20261124/srg1029_affine_80.g6`).
+- `graphs/srg1030_*_mixed.g6`: one mixed-switching witness of each degree (|Aut| 14 and 7).
 - `verify_all.sh`: runs every check (`PYTHON=... ./verify_all.sh`; needs numpy, networkx and ortools for the template
   search only).
 

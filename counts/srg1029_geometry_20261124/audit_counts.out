@@ -1,0 +1,6 @@
+all pairs verified srg1030_490_225_240.g6
+all pairs verified srg1030_504_253_240.g6
+all pairs verified srg1030_525_260_275.g6
+pair of classes sharing vertex four-clique counts separated by edge counts [41, 71]
+odd-five certificates independently checked 960
+independent fixed-set enumeration and totals {1029: 1040, 490: 16124160, 504: 9827862212192}

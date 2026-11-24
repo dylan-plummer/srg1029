@@ -30,7 +30,9 @@ computation once a finite balance condition on the labellings is checked. The gr
 nonabelian group of order $1029$ and has $k=2\mu$, so it extends to a regular two-graph on $1030$ points. Switching
 with respect to its Hoffman cocliques and its Delsarte cliques gives strongly regular graphs with parameters
 $(1030,490,225,240)$ and $(1030,525,260,275)$. All of these parameter sets, and their complements, were listed as
-open in Brouwer's table.
+open in Brouwer's table. Varying the starter and the switching set gives at least $1040$, $58{,}218{,}240$ and
+$120{,}062{,}975{,}081{,}792$ pairwise non-isomorphic graphs with parameters $(1029,500,235,250)$,
+$(1030,490,225,240)$ and $(1030,504,253,240)$, respectively.
 \end{abstract}
 
 \maketitle
@@ -126,8 +128,57 @@ $500-250+(525-250)=525$, and $\infty$ has degree $|Y|=525$.
 
 The descendant of $\Omega$ at a vertex $v\neq\infty$ is a second $\srg(1029,500,235,250)$. It is not isomorphic to
 $\Gamma$, and its automorphism group has order $6$, the stabilizer of $v$. The two members given in \texttt{graphs/}
-have automorphism groups of orders $294$ (degree $490$) and $7$ (degree $525$). Different choices of $Y$ give many
-graphs, and we have not classified them.
+have automorphism groups of orders $294$ (degree $490$) and $7$ (degree $525$). Equivalently, $\Omega$ is a set of
+$1030$ equiangular lines in $\mathbb{R}^{309}$ with angle $\arccos(1/21)$, meeting the relative bound.
+
+\section{Counting the graphs}
+
+\subsection*{Seeds}
+The search behind $\pi$ finds $16$ starters. The proof of Theorem~\ref{thm:main} uses only $\sum_tK_t$, so the eight
+labellings of a starter may be assigned to the eight slopes in any order. Modulo $PGL(2,7)$ on the slopes there are
+$120$ orders, giving $16\cdot120$ seed graphs. These fall into exactly $80$ isomorphism classes, with automorphism
+groups of orders $294$ ($32$ classes), $882$ ($40$ classes) and $6174$ ($8$ classes, including $\Gamma$).
+
+\subsection*{Two-graphs and descendants}
+Each seed gives a regular two-graph on $1030$ points. In all $80$ of them the added point $\infty$ is recognized
+intrinsically: it is the only point whose counts of $5$-sets with all ten triples odd lie in a fixed set of $341$
+values. So the $80$ two-graphs are pairwise inequivalent, and every automorphism, or isomorphism between members,
+fixes $\infty$. It follows that switchings or descendants of different seeds are never isomorphic. Within one seed,
+isomorphism classes of descendants are the point orbits of the seed group, and isomorphism classes of switched graphs
+are the orbits of the seed group on switching sets. Burnside's lemma on the explicit groups then gives exact counts.
+
+\subsection*{Mixed switchings}
+Theorem~\ref{thm:1030} does not list all regular switchings. Fix a direction $d$, and let $N$ be the $21\times7$
+edge--symbol incidence matrix of the labelling $L_d$.
+\begin{itemize}
+\item \emph{Degree $490$.} Take $Y=\bigcup_\ell X_\ell\times\ell$ over the seven lines $\ell$ of direction $d$, where
+the $X_\ell$ are $10$-subsets of $E$. This switching is regular whenever every difference
+$1_{X_\ell}-1_{X_{\ell'}}$ lies in the centered column space of $N$. For instance, $X_\ell$ and $X_{\ell'}$ may differ by
+exchanging the five edges at symbol $a$ and not $b$ for the five at $b$ and not $a$.
+\item \emph{Degree $525$.} Choose distinct lines $L,M$ of direction $d$, a spanning $2$-factor $F$ of $K_7$ in the
+labelling $L_d$, and $18$ of the remaining $35$ points. Then
+\[
+Y=(F\times L)\cup((E\setminus F)\times M)\cup(E\times\{\text{the }18\text{ points}\})
+\]
+is regular. It differs from a union of $25$ point classes by $1_F\otimes(1_L-1_M)$, and $N^T1_F=2\cdot\mathbf 1$.
+\end{itemize}
+These sets are constant in neither coordinate, so they give graphs different from those of Theorem~\ref{thm:1030}.
+One witness of each degree is in \texttt{graphs/}, in the files ending \texttt{\_mixed.g6}. Their automorphism groups
+have orders $14$ and $7$, and neither is isomorphic to the graphs of Theorem~\ref{thm:1030}.
+
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+parameters & class switchings & mixed switchings & total \\
+\midrule
+$(1029,500,235,250)$ & \multicolumn{2}{r}{descendants of the $80$ two-graphs} & $1{,}040$ \\
+$(1030,490,225,240)$ & $16{,}124{,}160$ & $42{,}094{,}080$ & $58{,}218{,}240$ \\
+$(1030,504,253,240)$ & $9{,}827{,}862{,}212{,}192$ & $110{,}235{,}112{,}869{,}600$ & $120{,}062{,}975{,}081{,}792$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are exact for the stated constructions, so they are lower bounds for the number of non-isomorphic graphs
+with each parameter set. Complements are counted once. The scripts and certificates are in \texttt{counts/}.
 
 \section{The template}
 
@@ -143,19 +194,38 @@ the same as in the Wallis--Fon-Der-Flaass constructions and Muzychuk's generaliz
 the $Q+1$ graphs are bound together by the balance condition rather than by arbitrary bijections. We did not find
 $(1029,500,235,250)$ among the published families, and Brouwer's table listed it as open on 24 November 2026.
 
-Over all known strongly regular $K_t$ with $nQ^2\le 1300$, the open rows reached are:
+\begin{proposition}\label{prop:frame}
+Let $K_1,\dots,K_h$ be cospectral strongly regular graphs on $n$ vertices with $\sum_iK_i=c(J-I)$. Let $d$ be the
+multiplicity of one of their restricted eigenvalues, and set $D=n-1$. Then $hd=D$ or $hd-D\ge d$.
+\end{proposition}
+
+\begin{proof}
+Let $P_i$ be the projection onto the chosen eigenspace of $K_i$ inside $\mathbf 1^\perp$. Each $K_i$ is a fixed
+linear combination of $P_i$ and $I-P_i$ there, so $\sum_iP_i$ is a scalar on $\mathbf 1^\perp$; by traces it is
+$(hd/D)I$. Put orthonormal bases of the images side by side and scale by $\sqrt{D/(hd)}$. This gives a
+$D\times hd$ matrix $U$ with $UU^T=I$, so $I-U^TU$ is a projection of rank $hd-D$. Its $i$-th diagonal $d\times d$
+block is $(1-D/(hd))I$, which has rank $d$ unless $hd=D$.
+\end{proof}
+
+Over all known strongly regular $K_t$ (including the enumerated ones) with $nQ^2\le 1300$, the open rows reached,
+up to complements, are:
 \begin{center}\small
 \begin{tabular}{p{0.2\textwidth}p{0.47\textwidth}p{0.25\textwidth}}
 \toprule
 row & ingredient & status \\
 \midrule
 $(1029,500,235,250)$ & $8$ copies of $KG(7,2)$, $Q=7$ & this note \\
-$(189,88,37,44)$ & $4$ copies of $T(7)$, each pair meeting in exactly $2$ copies, $Q=3$ & search running \\
-$(576,245,112,98)$ & $5$ copies of $T(9)$, each pair meeting in exactly $2$ copies, $Q=4$ & search running \\
+$(189,88,37,44)$ & $4$ copies of $T(7)$ with sum $2(J-I)$, $Q=3$ & impossible: $24-20<6$ \\
+$(576,245,112,98)$ & $5$ copies of $T(9)$ with sum $2(J-I)$, $Q=4$ & impossible: $40-35<8$ \\
 $(640,315,170,140)$ & $9$ splits of $10$ points into $5+5$, $Q=8$ & impossible: Hadamard matrix of order $10$ \\
+$(416,165,64,66)$ & $5$ graphs $\srg(26,10,3,4)$ with sum $2(J-I)$, $Q=4$ & open \\
+$(576,225,84,90)$ & $5$ graphs $\srg(36,14,4,6)$ with sum $2(J-I)$, $Q=4$ & open \\
 \bottomrule
 \end{tabular}
 \end{center}
+For $1029$ itself the margin in Proposition~\ref{prop:frame} is $48-20=28\ge6$. For the two open rows, searches with
+a group transitive on the labels, with an automorphism of order $7$, or with $A_5$ permuting the five graphs all
+found nothing. In these rows the graphs need not be isomorphic, and the labellings are arbitrary.
 The template also reproduces known rows as controls. With $T(m)$, $Q=m$ and $m+1$ labellings in which each pair meets
 exactly $4$ times, it gives $(96,20,4,4)$ for $m=4$ (a one-factorization of $K_6$), $(250,81,24,27)$ for $m=5$
 (found again by CP-SAT in under a second), and the present graph for $m=7$.
@@ -173,6 +243,8 @@ file (\texttt{graphs/}) & content \\
 \texttt{srg1030\_490\_225\_240.g6} & switching on label classes $0$--$9$ \\
 \texttt{srg1030\_525\_260\_275.g6} & switching on points $0$--$24$ \\
 \texttt{srg1030\_504\_253\_240.g6} & complement of the previous graph \\
+\texttt{srg1030\_*\_mixed.g6} & the two mixed-switching witnesses \\
+\texttt{counts/.../srg1029\_affine\_80.g6} & the $80$ seed graphs \\
 \bottomrule
 \end{tabular}
 \end{center}
