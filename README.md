@@ -1,7 +1,7 @@
 # Strongly regular graphs on 1029 and 1030 vertices
 
 This repository contains graphs, code and a short note (`note/srg1029.pdf`) for the results below
-(Dylan Plummer, 24 November 2026).
+(Dylan Plummer, 24 November 2026; updated 25 November 2026).
 
 ## Results
 
@@ -10,16 +10,25 @@ This repository contains graphs, code and a short note (`note/srg1029.pdf`) for 
 | srg(1029, 500, 235, 250) and complement (1029, 528, 277, 264) | open (`?`) | a Cayley graph on SmallGroup(1029,13), plus a second, non-isomorphic graph |
 | srg(1030, 490, 225, 240) and complement (1030, 539, 288, 275) | open (`?`) | switching of the regular two-graph |
 | srg(1030, 525, 260, 275) and complement (1030, 504, 253, 240) | open (`?`) | switching of the regular two-graph |
-| regular two-graph on 1030 points | new (its existence was equivalent to the 1029 row) | Seidel spectrum 49^309, (−21)^721; 80 inequivalent ones |
+| regular two-graph on 1030 points | new (its existence was equivalent to the 1029 row) | Seidel spectrum 49^309, (−21)^721; 134 inequivalent ones |
 
 Lower bounds on the number of non-isomorphic graphs (exact counts for the constructions in Section 4 of the note;
 complements counted once):
 
-| parameters | class switchings | mixed switchings | total |
+| parameters | 80 earlier seeds | 54 new seeds (25 Nov) | total |
 |---|---|---|---|
-| (1029, 500, 235, 250) | descendants of 80 two-graphs | | 1,040 |
-| (1030, 490, 225, 240) | 16,124,160 | 42,094,080 | 58,218,240 |
-| (1030, 504, 253, 240) | 9,827,862,212,192 | 110,235,112,869,600 | 120,062,975,081,792 |
+| (1029, 500, 235, 250) | 1,040 | 1,134 | 2,174 |
+| (1030, 490, 225, 240) | 58,218,240 | 65,495,520 | 123,713,760 |
+| (1030, 504, 253, 240) | 135,935,346,986,552 | 155,851,176,757,152 | 291,786,523,743,704 |
+
+The degree-504 counts break down as follows.
+
+| switching family | 80 earlier seeds | 54 new seeds |
+|---|---|---|
+| point classes | 9,827,862,212,192 | 11,056,344,663,132 |
+| parallel lines | 110,235,112,869,600 | 124,014,501,978,300 |
+| triangles | 10,692,159,521,400 | 10,419,905,349,000 |
+| two pencils | 5,180,212,383,360 | 10,360,424,766,720 |
 
 ## Construction
 
@@ -47,6 +56,34 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
   - Switching on any 10 label classes gives srg(1030,490,225,240). Switching on any 25 point classes gives
     srg(1030,525,260,275).
   - The descendant of Ω at an ordinary point is a second srg(1029,500,235,250), with |Aut| = 6.
+- **Cyclic schedules (25 Nov).**
+  - Dropping the condition that π commutes with e ↦ 2e, an exhaustive search over all labelings L_t(e) = π(e − t),
+    L_∞ = id finds 11 unordered schedules. Two independent enumerations agree.
+  - Eight schedules come from the 16 earlier starters, and three are new (`counts/schedule_trades_20261125/new_starters.json`).
+  - The new schedules give 54 seed graphs (|Aut| 2058 three times, 294 otherwise) and 54 new two-graphs, with
+    1,134 new descendants on 1029 vertices.
+  - Nauty confirms (`code/independent_new_classes.py`) that the 1,134 descendants are pairwise non-isomorphic and
+    that none is isomorphic to an earlier seed. So the new two-graphs are new.
+- **Triangle switching (25 Nov).**
+  - Choose three directions and a partition E = F1 ∪ F2 ∪ F3, with each Fi a 2-factor of K7 in its own labeling.
+  - Choose lines ℓi of those directions forming a triangle, and 18 of the 31 points off the triangle.
+  - Switching on (F1 × ℓ1) ∪ (F2 × ℓ2) ∪ (F3 × ℓ3) ∪ (E × the 18 points) gives srg(1030,525,260,275).
+  - On the new seeds every such graph has a trivial automorphism group, and there are exactly 10,419,905,349,000 of them.
+  - `code/independent_triangle.py` rebuilds this from the text, including the 966/980/1001 partition counts.
+- **Two-pencil switching (25 Nov).**
+  - Choose two directions d, e and a set F of seven labels that is a 2-factor of K7 in both labelings.
+  - Choose h ∈ {1,2,3} lines of direction d (union S) and h lines of direction e (union T), with m = h(7 − h).
+  - Switching on F × (S∖T), (E∖F) × (T∖S) and E × (25 − m points in both or neither) gives srg(1030,525,260,275).
+  - The families are told apart by the numbers of points with 7 and with 14 labels:
+    - (0,0) point classes;
+    - (7,7) parallel lines;
+    - (15,3) triangles;
+    - (6,6), (10,10), (12,12) two pencils with h = 1, 2, 3.
+  - `code/independent_pencils.py` rebuilds random examples on an earlier starter and on the new schedules. It also
+    recomputes the plane-orbit counts 2,945,447,068, 116,343,288 and 21,669,396 by Burnside's lemma, the common-factor
+    counts, and the new-seed totals.
+  - The earlier-seed pencil and triangle totals come from the companion's two independent stabilizer counts
+    (`counts/affine_switches_20261125/`).
 - **Counts.**
   - The 16 starters, with their eight labellings assigned to the slopes in any order, give 80 non-isomorphic seed
     graphs (|Aut| 294, 882 or 6174) and 80 inequivalent two-graphs.
@@ -78,6 +115,16 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
   `counts/srg1029_geometry_20261124` and `mixed_orbits.py` in `counts/srg1029_transfers_20261124`. Also includes the
   80 seed graphs (`counts/srg1029_geometry_20261124/srg1029_affine_80.g6`).
 - `graphs/srg1030_*_mixed.g6`: one mixed-switching witness of each degree (|Aut| 14 and 7).
+- `graphs/srg1030_504_253_240_triangle.g6`: a triangle switching (lines y = 0, y = x, y = 2x + 1), |Aut| = 1.
+- `graphs/srg1030_504_253_240_pencils_h{1,2,3}.g6`: two-pencil switchings (data in
+  `counts/affine_switches_20261125/pencil_examples.json`).
+- `counts/affine_switches_20261125/`: the two-pencil construction, the triangle count on the earlier seeds, and
+  per-seed counts for all 134 seeds (`old_combined.tsv`, `new_combined.tsv`), with independent audits.
+- `counts/schedule_trades_20261125/`: the cyclic-schedule search, the 54 new seeds (`graphs/srg1029_affine_new54.g6`),
+  example graphs for each new schedule, the counts and their audits (see its `RESULTS.txt`). The 1,134 descendants
+  (74 MB) are not stored. `export_deck.py` regenerates them, with a SHA-256 per record in `descendant_index.tsv`.
+- `code/independent_triangle.py`, `code/independent_pencils.py`, `code/independent_new_classes.py`: our independent
+  checks of the new results.
 - `verify_all.sh`: runs every check (`PYTHON=... ./verify_all.sh`; needs numpy, networkx and ortools for the template
   search only).
 

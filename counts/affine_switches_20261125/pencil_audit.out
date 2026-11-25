@@ -1,0 +1,5 @@
+independent plane orbit counts [2945447068, 116343288, 21669396] independent common-factor counts [28, 42, 28]
+independent class totals {1: 9896702148480, 2: 390913447680, 3: 72809170560} 10360424766720
+verified pencils_h1_1030_504.g6 {0: 18, 7: 6, 14: 6, 21: 19} 3326fcca4c10daefffc892eb167c6e79ed70ab887561c8baa3770cefac94f8ad
+verified pencils_h2_1030_504.g6 {0: 14, 7: 10, 14: 10, 21: 15} c4346d44961b86edf21e987adc2743046c3a3e916d98d277c308ee5194defda5
+verified pencils_h3_1030_504.g6 {0: 12, 7: 12, 14: 12, 21: 13} 0ce299fd7ccc1cff756c70e8248d4d8d1e7b911c67876ec059714ae2c8b097bf

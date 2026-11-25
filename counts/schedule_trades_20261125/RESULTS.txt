@@ -1,0 +1,192 @@
+Cyclic labelings of K7 and switching on an affine triangle
+25 November 2026
+
+Three new balanced labelings give 54 additional regular two-graphs. Among their
+ordinary graphs are 1,134 new classes at order 1029 and the order-1030 classes
+below. Counts are exact within the stated constructions and are lower bounds
+for the parameter sets. Complements are counted once. All three rows already
+had existence witnesses in this campaign on 24 November.
+
+Parameters               Previous campaign       Additional      Combined lower bound
+(1029,500,235,250)                  1,040             1,134                     2,174
+(1030,490,225,240)             58,218,240        65,495,520               123,713,760
+(1030,504,253,240)    120,062,975,081,792   145,490,751,990,432   265,553,727,072,224
+
+Brouwer's question marks were checked on 25 November 2026.
+https://aeb.win.tue.nl/graphs/srg/srgtab1001-1050.html
+Earlier campaign counts and structural proofs are in ../../README.md,
+../srg1029_geometry_20261124/RESULTS.txt and ../srg1029_transfers_20261124/RESULTS.txt.
+
+1. Three sheets of seven edges
+
+Let E be the 21 unordered pairs of elements of F7 in lexicographic order,
+numbered from zero. Take the vertical labeling of E to be the identity.
+The labeling in direction t in F7 sends e to pi(e-t), where both endpoints
+are translated. Here is the first new permutation, listed by its images.
+
+  0 18 13 5 8 6 3 20 14 2 7 11 9 19 10 15 17 4 1 12 16
+
+Every two different edges meet in precisely four of the eight labelings.
+To find all possibilities under this development, write the domain edges as
+D(a,j)={j,j+a}, for a in {1,2,4} and j in F7. Each sheet orders seven image
+edges. For two different domain edges D(a,0) and D(b,h), the seven translated
+images must meet 4 - [D(a,0) meets D(b,h)] times. These 30 difference counts
+are necessary and sufficient. The first sheet therefore has 3,4,4 meetings
+at cyclic distances 1,2,3. Its seven-edge graph on the symbols has precisely
+eleven incident edge pairs. Simultaneous relabeling of image symbols and
+dihedral reindexing of the first sheet are legitimate. The latter comes from
+x -> +/-x+b on all domain symbols. The other two sheets are still unrestricted.
+
+Two enumerations give the identical 236 first-sheet representatives and 17
+completions of those fixed representatives. The first uses the seven-vertex
+graph atlas, then assigns ordered edges. The second introduces image symbols
+in order of first appearance, partitions the remaining fourteen edges into
+two unordered seven-sets, filters their underlying graphs, then orders them.
+The number 17 refers to completions after fixing the first-sheet representatives.
+
+An unordered schedule records, for each of its eight triangular graphs, the
+seven six-edge stars. Its canonical colored incidence graph has 21 objects,
+eight labelings and 56 stars. The seventeen completions have eleven unordered
+schedule types. Those include all eight types from the sixteen earlier starters
+with an order-three multiplier. The other three appear in new_starters.json.
+
+2. Constructing and distinguishing the 1029-vertex graphs
+
+Use vertices (e,z) in E x AG(2,7). Vertices with different labels are adjacent
+when their positions agree, or when their two edges in the labeling for the
+slope of their difference are disjoint. One may assign the eight labelings
+bijectively to the slopes in any order. Let K_d be the disjointness matrix
+in slope d. Balance says sum K_d=4(J-I). The constant plane character gives
+the adjacency block 25(J-I). Each nonconstant character, whose kernel is the
+line of slope d, gives -3(J-I)+7K_d. On the centered label space K_d has
+eigenvalues 1 and -4, and it has degree ten. The spectrum of the full graph
+is 500 once, 10 with multiplicity 720, and -25 with multiplicity 308.
+Equivalently A^2=250I-15A+250J.
+
+The 49 cliques of size 21 recover the affine plane, and their pairwise
+incidence recovers the triangular graphs in each slope, by the proof for any
+balanced schedule in the earlier geometry report. There are 8!/336=120 slope
+assignments up to PGL(2,7). The new schedules give 54 ordinary affine graphs,
+18 per schedule. Three have full group of order 2058 and three vertex orbits
+of size 343 each. The other 51 have full group of order 294 and 21 vertex
+orbits of size 49 each. The normal plane translations and scalar homotheties
+give the common subgroup of order 294. The uncolored four-clique histogram
+of every new graph is distinct from those of all 80 earlier affine graphs
+and the other 53 new graphs. Four-clique counts are evaluated once in each
+label since the plane translations act transitively there.
+
+Adjoin an isolated vertex infinity. The Seidel matrix B of order 1030 has
+spectrum 49, -21. To form the descendant at a point q, switch on its neighbors,
+then delete q. The new four-clique certificates check every old and new orbit
+of ordinary q. Each such descendant contains a vertex whose four-clique count
+is outside the union of the 420 native values of the 134 affine graphs. The
+descendant at infinity has all its vertex counts in that union. Consequently
+every isomorphism of these two-graphs fixes the distinguished infinity in
+the respective presentations and induces an isomorphism of their affine graphs.
+The 54 additions are therefore new switching classes as well.
+
+Within a two-graph, isomorphic descendants induce an isomorphism of the
+bordered two-graph taking one deleted vertex to the other. Each vertex orbit
+gives one ordinary graph. Thus 3*(1+3)+51*(1+21)=1134 new graphs on 1029
+vertices. A second implementation distinguishes all the new label orbits even
+without using automorphism software. Color a vertex by its four-clique count,
+then count four-cliques through that vertex and an incident edge, grouped by
+the color of the other endpoint. These rooted signatures distinguish exactly
+the listed label orbits. See replay_deck.out for the check against all records
+in graphs/all_1134_1029.g6.gz. Record ordinals and SHA-256 are in descendant_index.tsv.
+
+3. A switching supported on three sides of a triangle
+
+Normalize the sign at infinity to +1. A sign eigenvector of B with eigenvalue
+-21 gives a regular graph of degree 525. Its complement has parameters
+(1030,504,253,240). For a cut Y it suffices that each label occurs at 25
+positions and that on every nonconstant plane character with kernel d its
+indicator is orthogonal to the centered incidence columns of the local K7.
+Indeed K_d=J+I-N_d N_d^T, where N_d is the 21 by 7 incidence matrix.
+Orthogonality makes that Fourier block a 10-eigenvector of adjacency. The
+label-constant Fourier component, joined to the fixed sign at infinity,
+has Seidel eigenvalue -21 because each label has 25 negatives in 49 positions.
+
+Choose three different slopes and partition E into F1,F2,F3 so each Fi is
+a spanning 2-factor of K7 in its own labeling. Choose a line Li in each
+of the three slopes so their intersections are three distinct points. Put
+the seven labels Fi on the whole of Li. At a corner use both incident sets.
+Choose any 18 of the 31 positions off the triangle and put all 21 labels
+there. These choices describe the negative coordinates of the sign vector.
+
+Each label now occurs at 7+18=25 positions. The indicator is the sum of a
+term common to all labels and three terms 1_Fi times 1_Li. The nonconstant
+characters of a line indicator have its slope as kernel. In that labeling
+N_d^T 1_Fi is the constant two vector. Every term therefore satisfies the
+required orthogonality. This permits independent edge labelings on the three
+sides, with each factor constrained only in its own slope.
+
+There are 966, 980 and 1001 admissible direction-labeled partitions for the
+three schedules. Two independent counts start respectively from degree-two
+edge sets and from Hamilton cycles or disjoint triangle/four-cycle pairs.
+For any choice of three slopes, 7*7*6=294 nonconcurrent triples of lines
+are available. In a resulting cut the fifteen seven-label positions consist
+of five on each line, and the three fourteen-label positions are the corners.
+The seven-label sets identify which five points lie on each side and recover
+the partition. The eighteen full positions recover the rest of the data.
+In the earlier parallel-line construction seven positions had fourteen
+labels and seven had seven. Whole-position cuts have no partial positions.
+
+Every automorphism of any of the 54 two-graphs fixes infinity and acts by
+one global label permutation and one affine map. The slope action is trivial
+or cyclic of order seven, with no invariant triple of slopes in the latter
+case under any nonidentity element. The kernel consists exactly of translations
+and scalar homotheties acting trivially on labels. Such a map fixing each
+of the three lines fixes three noncollinear corners and is the identity.
+Thus every ordinary triangle graph has trivial automorphism group. Each
+affine graph with group order g and partition count P contributes exactly
+P*294*binom(31,18)/g classes. The total over the 54 seeds is 10,419,905,349,000.
+The graph6 example uses the three lines y=0, y=x and y=2x+1.
+
+4. Counts for degree 490 and degree 504
+
+Within each switching class, ordinary graph isomorphisms between cuts with
+fixed sign at infinity are exactly the full affine group actions on the cuts.
+The earlier whole-fibre and parallel-line recipes apply to every new seed.
+The degree-490 whole-fibre recipe takes ten labels. The degree-504 whole-plane-
+position recipe takes 25 positions before complementation. For the mixed cuts
+we use precisely the two constructions and their Burnside counts in the
+earlier transfers report, sections 1 and 2. For the new seeds the totals are
+
+  family                              degree 490             degree 504
+  whole labels or positions           18,139,680     11,056,344,663,132
+  earlier parallel-line switch        47,355,840    124,014,501,978,300
+  triangle switch                              0     10,419,905,349,000
+
+The zero denotes the scope of the triangle recipe. The three degree-504
+families are disjoint by their counts of partial positions. The new switching
+classes are disjoint from all the ordinary graphs counted in the earlier
+campaign totals. We have counted only these specified families.
+
+5. Reproduction
+
+From this directory, use Python from the srg conda environment. The primary
+generators import the previously verified modules in the two neighboring
+srg1029 work directories. The direct audits of the ten individual graph6
+files require only the Python standard library. The C++ programs use C++20.
+
+  python sheets.py > /tmp/srg1029-first
+  c++ -std=c++20 -O3 -march=native complete.cpp -o /tmp/srg-complete
+  /tmp/srg-complete < /tmp/srg1029-first > /tmp/srg1029-hits
+  python novel.py /tmp/srg1029-hits
+  c++ -std=c++20 -O3 replay_sheets.cpp -o /tmp/srg-sheets
+  /tmp/srg-sheets first_sheets.txt completions.txt
+  python catalogue.py
+  python pivots.py
+  python count_mixed.py
+  python triangle_cuts.py
+  python audit.py
+  python audit_triangles.py
+  python export_deck.py
+  c++ -std=c++20 -O3 -march=native replay_pivots.cpp -o /tmp/srg-pivots
+  python replay_pivots.py /tmp/srg-pivots --deck
+
+The full ordinary groups of the three native example graphs and the triangle
+example were also checked directly from the uncolored graphs using bliss.
+Their orders are recorded in uncoloured_groups.out. No external priority claim
+is inferred from comparison to the earlier campaign catalogue.

@@ -1,0 +1,5 @@
+plane orbits for h=1,2,3 [2945447068, 116343288, 21669396]
+schedule 1 unordered pair/common factor choices 28
+schedule 2 unordered pair/common factor choices 42
+schedule 3 unordered pair/common factor choices 28
+classes by h {1: 9896702148480, 2: 390913447680, 3: 72809170560} total 10360424766720

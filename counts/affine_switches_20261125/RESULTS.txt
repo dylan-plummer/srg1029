@@ -1,0 +1,156 @@
+Two pencils of affine lines give 15,540,637,150,080 further degree-504 graphs
+25 November 2026
+
+1. Addition to the 1029/1030 paper
+
+The construction below gives the following numbers of new, pairwise
+nonisomorphic SRGs with parameters (1030,504,253,240). It works on the
+134 regular two-graphs already distinguished in the campaign. Both the
+parameter row and those switching classes were previously realized.
+
+                                           80 earlier seeds     54 recent seeds
+Two-pencil switch, one line per pencil     4,948,351,074,240   9,896,702,148,480
+Two-pencil switch, two lines per pencil      195,456,723,840     390,913,447,680
+Two-pencil switch, three lines per pencil     36,404,585,280      72,809,170,560
+
+We also evaluated the earlier triangle construction on the 80 seeds for
+which the paper explicitly left its count out. These contribute another
+10,692,159,521,400 graphs, disjoint from the families above. The triangle
+count already recorded for the 54 recent seeds is 10,419,905,349,000.
+
+Including both additions changes the paper's lower bound at degree 504
+(and equally for its degree-525 complements) from 265,553,727,072,224 to
+291,786,523,743,704, an increase of 26,232,796,671,480. The two-pencil
+construction alone contributes 15,540,637,150,080. Every number in the two
+per-seed tables was reproduced by an independent stabilizer enumeration.
+There are three ordinary graph6 witnesses, one for each line multiplicity.
+
+2. How to switch
+
+Let E be the 21 edge labels of K7. Fix two nonparallel directions d,e in
+AG(2,7). Choose a single seven-label subset F that is a spanning 2-factor
+of K7 in BOTH local labelings. A 2-factor here can be a seven-cycle or
+the union of a disjoint triangle and four-cycle. For h in {1,2,3} choose
+h lines in the d pencil and h in the e pencil, and let S,T be their
+respective unions. Put m=h(7-h). Form a cut in E x AG(2,7) as follows.
+
+  position z             selected labels
+  z in S outside T       F
+  z in T outside S       E minus F
+  z in both or neither   all 21 on any 25-m positions, zero elsewhere
+
+Keep infinity outside the cut. There are m positions of each partial
+type. Each label occurs at exactly 25 positions, and the cut has size
+525. To obtain the degree-504 graph, switch the bordered affine graph
+on this cut and then complement.
+
+In vector form the cut indicator at z is
+    H(z) * 1 + (1_S(z)-1_T(z)) * 1_F ,
+where H is one on T outside S and on the selected full positions.
+The Fourier support of the second term away from the constant character
+lies on the two chosen directions. In each local labeling the vertex-edge
+incidence transpose applied to 1_F is 2 times the all-ones vector.
+Consequently the centered projection to the local star space vanishes.
+The term common to all labels is permitted at every direction. The
+constant Fourier block meets the 25-per-label condition. These are
+exactly the sufficient spectral conditions proved in section 3 of
+work/schedule_trades_20261125/RESULTS.txt for the -21 Seidel eigenspace.
+Thus switching gives degree 525, and complementation yields
+(1030,504,253,240).
+
+This recipe characterizes the allowable spatial difference in a natural
+two-class case. Suppose all labels take one of two indicator functions
+and their difference t(z) depends nontrivially on exactly two Fourier
+directions. After using their line coordinates x,y we have
+t(x,y)=u(x)+v(y) with t taking values in {-1,0,1}. After moving a
+constant between u,v their differences are integers. Both are nonconstant
+and the total range width is at most 2, so each has width exactly one
+and u,v are two-valued. Therefore t=1_S(x)-1_T(y). Equal label totals
+force equal numbers of selected lines. In the seven-label case the
+required incidence condition for the two exceptional directions forces
+degree two at each of the seven symbols, hence the common 2-factor.
+
+3. Recovering the data and proving novelty
+
+The earlier descendant-at-infinity certificate makes infinity intrinsic
+in each of the 134 two-graphs. The full group acts on ordinary normalized
+cuts by a single label permutation and an affine permutation of positions.
+The seven labels F are recovered from any seven-label position. Once F is
+known, the cut determines the signed function t which is +1 at F, -1
+at its complement and zero elsewhere. Its two nonconstant directions
+are just d and e: in any third direction the sum along every line is
+zero, whereas the two chosen directions have two different sums. In d
+the larger line sum occurs on h lines; in e the smaller line sum occurs
+on h lines. With h<=3 this distinguishes their order and recovers both
+sets of intercepts. The 25-m full positions are directly visible.
+Interchanging the directions and complementing both line selections gives
+the redundant description with 7-h lines. This accounts for the restriction
+to h=1,2,3.
+
+The ordered counts of seven- and fourteen-label positions are respectively
+(6,6), (10,10), (12,12). Whole-position cuts have (0,0), parallel-line
+cuts have (7,7), and triangle cuts have (15,3). These invariants prove
+the disjointness of all four recipes and of the three pencil multiplicities.
+The previously distinguished two-graphs separate different seeds.
+
+4. Counting
+
+In the three recent schedules the numbers of unordered pairs of directions
+and common factors are 28, 42 and 28. Each such factor works in exactly
+two directions there. The kernel of the action on slopes in these recent
+seeds is the group K of 294 plane translations and scalar dilations. It
+fixes the labels. A nonidentity element of the order-seven projective
+image preserves no set of two directions.
+
+For fixed ordered d,e and F, use x,y as line coordinates. K acts by
+(x,y) -> (l*x+a,l*y+b) with a,b in F7 and l nonzero. For each fixed pair
+of h-subsets of lines the number of fixed choices of full positions is the
+coefficient of z^(25-m) in the product of (1+z^c), where c runs over
+cycle lengths on the remaining 49-2m positions. Averaging gives the
+following orbit counts for a fixed ordered common factor:
+
+  h                 1              2             3
+  plane orbits      2,945,447,068  116,343,288   21,669,396
+
+For the recent seeds multiply by the number of ordered direction/factor
+choices and divide by the order (1 or 7) of the projective image.
+
+For the older seeds use the joint action on labels and slopes modulo K.
+An element fixing the ordered pair and F induces independent nonzero
+multipliers on the two line coordinates, with their ratio specified by
+its projectivity. A coset of K gives all translations and all common
+scalings for that ratio. The same cycle polynomial counts fixed choices.
+An independently written count treats these data as a flag, computes its
+stabilizer, takes orbits of the ordered intercept sets and only then
+counts the full-position subsets.
+
+For triangle cuts, K acts sharply transitively on the 294 nonconcurrent
+choices of three lines of any fixed three slopes. After normalizing the
+lines, an automorphism fixing the three direction/factor pairs as a set
+acts on their triangle by a permutation of its three corners. In
+barycentric coordinates the remaining 31 points have all three coordinates
+nonzero and coordinate sum one. The identity has 31 fixed points, a
+transposition has cycle lengths 1^5 2^13, and a 3-cycle has 1^1 3^10.
+Taking the coefficient at 18 gives the fixed choices of full positions.
+One count averages over the joint group and all fixed factor partitions.
+The other takes flag orbits, constructs the barycentric permutations
+explicitly, and averages only over the image of each flag stabilizer.
+Both agree on all 134 seeds, including the previously settled triangle
+total on the recent 54.
+
+5. Files and verification
+
+  pencils_h1_1030_504.g6, pencils_h2_1030_504.g6, pencils_h3_1030_504.g6
+  pencil_examples.json       directions, factors, lines and full positions
+  pencil_audit.out           reconstruction from adjacency to infinity and
+                             all 529,935 unordered pairs on each example
+  old_combined.tsv           h=1,2,3 and triangle counts on all earlier 80
+  new_combined.tsv           corresponding counts on the recent 54
+  all_seeds.out              combined totals
+  all_seeds_audit.out        independent verification of every per-seed count
+
+Run pencils.py then pencil_audit.py. Run all_seeds.py then all_seeds_audit.py
+using Python from the srg environment. The earlier work directories
+schedule_trades_20261125, srg1029_geometry_20261124 and
+srg1029_transfers_20261124 supply the archived seeds and group presentations.
+See the baseline table in ../../README.md and its Section 4 references.
