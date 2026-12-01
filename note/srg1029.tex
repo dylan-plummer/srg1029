@@ -19,7 +19,7 @@
 \title[Strongly regular graphs on 1029 and 1030 vertices]{Strongly regular graphs with parameters
 $(1029,500,235,250)$, $(1030,490,225,240)$ and $(1030,525,260,275)$}
 \author{Dylan Plummer}
-\date{25 November 2026}
+\date{1 December 2026}
 
 \begin{document}
 
@@ -30,7 +30,7 @@ computation once a finite balance condition on the labelings is checked. The gra
 nonabelian group of order $1029$ and has $k=2\mu$, so it extends to a regular two-graph on $1030$ points. Switching
 with respect to its Hoffman cocliques and its Delsarte cliques gives strongly regular graphs with parameters
 $(1030,490,225,240)$ and $(1030,525,260,275)$. All of these parameter sets, and their complements, were listed as
-open in Brouwer's table. Varying the labelings, their assignment to the slopes and the switching set, including new switchings supported on the three sides of a triangle and on two pencils of lines of $AG(2,7)$, gives at least $2{,}174$, $123{,}713{,}760$ and $291{,}786{,}523{,}743{,}704$ pairwise non-isomorphic graphs with parameters $(1029,500,235,250)$, $(1030,490,225,240)$ and $(1030,504,253,240)$, respectively.
+open in Brouwer's table. Varying the labelings, their assignment to the slopes and the switching set, including new switchings supported on the three sides of a triangle, on two pencils of lines and on the eight lines through a point of $AG(2,7)$, gives at least $2{,}174$, $123{,}713{,}760$ and $291{,}786{,}579{,}859{,}582$ pairwise non-isomorphic graphs with parameters $(1029,500,235,250)$, $(1030,490,225,240)$ and $(1030,504,253,240)$, respectively. We also show that none of the $134$ seed graphs contains an induced $\srg(189,100,55,50)$.
 \end{abstract}
 
 \maketitle
@@ -180,6 +180,11 @@ is regular. Every label occurs at $7+18=25$ points. The nonconstant characters o
 Y=(F\times(S\setminus T))\cup((E\setminus F)\times(T\setminus S))\cup(E\times\{\text{the }25-m\text{ points}\})
 \]
 is regular. Every label occurs at $m+25-m=25$ points, and the indicator of $Y$ is $H\otimes\mathbf 1+(1_S-1_T)\otimes1_F$ for a function $H$ on the plane. The nonconstant characters of $1_S-1_T$ are trivial on direction $d$ or $e$, where $N^T1_F=2\cdot\mathbf 1$.
+\item \emph{Degree $525$, radial.} Fix a point $o$ and let $\ell_d$ be the line of direction $d$ through $o$. For each direction $d$ choose a set $B_d\subseteq E$ of labels whose images under $L_d$ form a spanning regular subgraph of $K_7$, such that every label lies in exactly four of the eight sets $B_d$. Then
+\[
+Y=(E\times\{o\})\cup\bigcup_d\bigl(B_d\times(\ell_d\setminus\{o\})\bigr)
+\]
+is regular. Every label occurs at $1+4\cdot6=25$ points, and $|Y|=21+6\cdot84=525$. For a point $z$ and a direction $d$ let $t_d(z)\in\mathbb Z^E$ count, for each label, the points of the line through $z$ in direction $d$ at which it lies in $Y$. On $\ell_d$ this is $\mathbf 1+6\cdot1_{B_d}$, and on every other line of direction $d$, which meets each $\ell_{d'}$ with $d'\neq d$ once, it is $4\cdot\mathbf 1-1_{B_d}$. With $K_d=J+I-N_dN_d^T$ the Kneser block of direction $d$ and $N_d^T1_{B_d}$ constant, both satisfy $K_dt=t+\tfrac37|t|\,\mathbf 1$, where $|t|$ is the sum of the entries. Since the eight lines through $z$ cover every other point once, $\sum_dt_d(z)=25\cdot\mathbf 1+7f(z)$ for the indicator $f(z)$ of $Y$ at $z$, and the adjacency $A$ of $\Gamma$ gives $(Af)(z)=-3(J-I)f(z)+\sum_dK_dt_d(z)=250\cdot\mathbf 1+10f(z)$. So $\mathbf 1-2f$, extended by $1$ at $\infty$, is a $(-21)$-eigenvector of the Seidel matrix, which is the regularity of the switched graph.
 \end{itemize}
 These sets are constant in neither coordinate, so they give graphs different from those of Theorem~\ref{thm:1030}.
 One witness of each degree is in \texttt{graphs/}, in the files ending \texttt{\_mixed.g6}. Their automorphism groups
@@ -189,7 +194,13 @@ In a triangle switching the switching set itself shows the triangle: its $15$ po
 
 In a two-pencil switching, $F$ is the set of labels at any point with seven labels. The function $1_S-1_T$ is then visible, its line sums are constant in every direction except $d$ and $e$, and for $h\le3$ the line sums tell $d$ from $e$ and give the lines. Exchanging $d$ and $e$ and complementing both sets of lines describes the same set $Y$ with $7-h$ lines, which is why $h\le3$. The new schedules have $28$, $42$ and $28$ choices of a pair of directions with a common factor $F$, and the $16$ earlier starters have $0$, $21$ or $42$. For fixed ordered $d,e,F$ the group of translations and scalings has $2{,}945{,}447{,}068$, $116{,}343{,}288$ and $21{,}669{,}396$ orbits on the remaining data for $h=1,2,3$, and Burnside's lemma over the seed groups gives the counts below.
 
-The numbers of points carrying seven labels and fourteen labels are $(0,0)$ for point-class switchings, $(7,7)$ for parallel-line switchings, $(15,3)$ for triangle switchings and $(6,6)$, $(10,10)$, $(12,12)$ for two-pencil switchings with $h=1,2,3$. So all these families are disjoint.
+For the radial switchings we count one family on the new seeds. Split the eight labelings into the first four and the last four of the schedule. On the first four, let $B_d$ be a triangle together with a disjoint $4$-cycle ($\binom73\cdot3=105$ choices for each labeling); on the last four, let $B_d$ be the complement of such a factor; and require the two groups of four factors to have the same sum of indicator vectors on $E$, so that every label lies in four of the $B_d$. For the three new schedules there are $548{,}428$, $550{,}930$ and $551{,}109$ such balanced choices. Consider one of the $51$ new seeds with automorphism group of order $294$. Its two-graph group consists of the translations and scalings and fixes $\infty$, so an isomorphism between two switched graphs maps one switching set (normalized to omit $\infty$) to the other. The centre $o$ is the only point carrying all $21$ labels, and the stabilizer of $o$ is the group of six scalings about $o$, which fixes every line through $o$ and every label. So different choices give non-isomorphic graphs, each with automorphism group of order exactly $6$. Exchanging the roles of the two groups of labelings changes the directions whose points carry seven labels and gives a second family. In all this gives $2\cdot17\cdot(548{,}428+550{,}930+551{,}109)=56{,}115{,}878$ graphs.
+
+\begin{remark}
+Conversely, every switching set of degree $525$ that omits $\infty$ and is invariant under the scalings about a point $o$ is radial. The label classes are independent and each label class has $25$ neighbors in every other one, so summing $Af=250\cdot\mathbf 1+10f$ over one label class shows that each label lies at $25$ points. The scaling orbits have sizes $1$ and $6$, so each label lies at $o$ and on exactly four of the eight punctured lines $\ell_d\setminus\{o\}$. Subtracting the equation on two parallel lines of direction $d$ cancels all other directions and gives $7N_dN_d^Tu=4Ju$ for the difference $u$ of their label counts. Taking $\ell_d$ and a parallel line gives $u=7\cdot1_{B_d}-3\cdot\mathbf 1$, so $N_d^T1_{B_d}$ is constant and $L_d(B_d)$ is regular.
+\end{remark}
+
+The numbers of points carrying seven labels and fourteen labels are $(0,0)$ for point-class switchings, $(7,7)$ for parallel-line switchings, $(15,3)$ for triangle switchings, $(6,6)$, $(10,10)$, $(12,12)$ for two-pencil switchings with $h=1,2,3$, and $(24,24)$ for radial switchings. So all these families are disjoint.
 
 \begin{center}\small
 \begin{tabular}{lrrr}
@@ -198,11 +209,11 @@ parameters & $80$ earlier seeds & $54$ new seeds & total \\
 \midrule
 $(1029,500,235,250)$ & $1{,}040$ & $1{,}134$ & $2{,}174$ \\
 $(1030,490,225,240)$ & $58{,}218{,}240$ & $65{,}495{,}520$ & $123{,}713{,}760$ \\
-$(1030,504,253,240)$ & $135{,}935{,}346{,}986{,}552$ & $155{,}851{,}176{,}757{,}152$ & $291{,}786{,}523{,}743{,}704$ \\
+$(1030,504,253,240)$ & $135{,}935{,}346{,}986{,}552$ & $155{,}851{,}232{,}873{,}030$ & $291{,}786{,}579{,}859{,}582$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-\begin{sloppypar}\noindent For the earlier seeds the degree-$490$ count splits as $16{,}124{,}160$ class switchings and $42{,}094{,}080$ mixed ones, and the degree-$504$ count as $9{,}827{,}862{,}212{,}192$ (point classes), $110{,}235{,}112{,}869{,}600$ (parallel lines), $10{,}692{,}159{,}521{,}400$ (triangles) and $5{,}180{,}212{,}383{,}360$ (two pencils). For the new seeds the degree-$490$ count is $18{,}139{,}680+47{,}355{,}840$, and the degree-$504$ count is $11{,}056{,}344{,}663{,}132$, $124{,}014{,}501{,}978{,}300$, $10{,}419{,}905{,}349{,}000$ and $10{,}360{,}424{,}766{,}720$, in the same order. These counts are exact for the stated constructions, so they are lower bounds for the number of non-isomorphic graphs with each parameter set. Complements are counted once. The scripts and certificates are in \texttt{counts/}.\end{sloppypar}
+\begin{sloppypar}\noindent For the earlier seeds the degree-$490$ count splits as $16{,}124{,}160$ class switchings and $42{,}094{,}080$ mixed ones, and the degree-$504$ count as $9{,}827{,}862{,}212{,}192$ (point classes), $110{,}235{,}112{,}869{,}600$ (parallel lines), $10{,}692{,}159{,}521{,}400$ (triangles) and $5{,}180{,}212{,}383{,}360$ (two pencils). For the new seeds the degree-$490$ count is $18{,}139{,}680+47{,}355{,}840$, and the degree-$504$ count is $11{,}056{,}344{,}663{,}132$, $124{,}014{,}501{,}978{,}300$, $10{,}419{,}905{,}349{,}000$ and $10{,}360{,}424{,}766{,}720$, in the same order, plus $56{,}115{,}878$ radial switchings. These counts are exact for the stated constructions, so they are lower bounds for the number of non-isomorphic graphs with each parameter set. Complements are counted once. The scripts and certificates are in \texttt{counts/}.\end{sloppypar}
 
 \section{The template}
 
@@ -250,6 +261,18 @@ $(576,225,84,90)$ & $5$ graphs $\srg(36,14,4,6)$ with sum $2(J-I)$, $Q=4$ & open
 For $1029$ itself the margin in Proposition~\ref{prop:frame} is $48-20=28\ge6$. For the two open rows, searches with
 a group transitive on the labels, with an automorphism of order $7$, or with $A_5$ permuting the five graphs all
 found nothing. In these rows the graphs need not be isomorphic, and the labelings are arbitrary.
+
+The two-graph $\Omega$ suggests a second route to the row $(189,88,37,44)$: a regular two-graph on $190$ points with Seidel eigenvalues $9$ and $-21$ inside $\Omega$ and containing $\infty$ would have as descendant at $\infty$ an induced subgraph $\srg(189,100,55,50)$ of the seed, the complement of $(189,88,37,44)$.
+
+\begin{proposition}\label{prop:no189}
+None of the $134$ seed graphs contains an induced subgraph $\srg(189,100,55,50)$.
+\end{proposition}
+
+\begin{proof}
+An $\srg(189,100,55,50)$ has eigenvalues $100$, $10$, $-5$, so by the Hoffman bound its cocliques have at most $189\cdot5/105=9$ vertices. The $21$ label classes of a seed are cocliques, so an induced copy meets each of them in exactly $9$ vertices, and each such $9$-set $T$ attains the bound: its centered indicator is a $(-5)$-eigenvector, so every other vertex of the copy has exactly $5$ neighbors in $T$. Between the label classes of $e\neq f$ the seed joins $(e,z)$ and $(f,w)$ if and only if $z=w$ or the slope of $w-z$ lies in the set $D_{ef}$ of the four directions in which $e$ and $f$ are disjoint. So the positions $T$ of the copy in one label class $e$ must admit, for each of the $20$ sets $D_{ef}$, a $9$-set $T'$ of positions such that both $T$ and $T'$ have exactly $5$ neighbors in the other. Up to $AGL(2,7)$, of order $98{,}784$, there are $21{,}225$ nine-subsets of $AG(2,7)$, and for each of them we listed the four-sets of directions that admit such a $T'$. In each of the $19\cdot120$ presentations of the seeds (the $16$ starters and the $3$ new ones, each with its $120$ assignments to the slopes), no $9$-set admits all $20$ sets $D_{ef}$, for every label $e$. We checked this computation independently: Burnside's lemma gives the $21{,}225$ orbits, a separate partner test reproduces the admissible four-sets of every orbit representative, and the sets $D_{ef}$ read off the stored adjacency matrices of the $134$ seeds give the same conclusion.
+\end{proof}
+
+Hence no regular two-graph on $190$ points with Seidel eigenvalues $9$ and $-21$ is a principal sub-two-graph of one of the $134$ two-graphs and contains $\infty$. Sub-two-graphs omitting $\infty$, and the row $(189,88,37,44)$ itself, remain open.
 The template also reproduces known rows as controls. With $T(m)$, $Q=m$ and $m+1$ labelings in which each pair meets
 exactly $4$ times, it gives $(96,20,4,4)$ for $m=4$ (a one-factorization of $K_6$), $(250,81,24,27)$ for $m=5$
 (found again by CP-SAT in under a second), and the present graph for $m=7$.
@@ -272,6 +295,7 @@ file (\texttt{graphs/}) & content \\
 \texttt{counts/.../srg1029\_affine\_new54.g6} & the $54$ new seed graphs \\
 \texttt{srg1030\_504\_253\_240\_triangle.g6} & a triangle switching (lines $y=0$, $y=x$, $y=2x+1$) \\
 \texttt{srg1030\_504\_253\_240\_pencils\_h*.g6} & two-pencil switchings, $h=1,2,3$ \\
+\texttt{srg1030\_*\_radial.g6} & a radial switching and its complement ($|\Aut|=6$) \\
 \bottomrule
 \end{tabular}
 \end{center}

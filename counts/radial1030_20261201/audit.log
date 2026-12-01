@@ -1,0 +1,6 @@
+srg1030_525.g6 (1030, 525, 260, 275) pairs 529935 group order 6
+srg1030_504.g6 (1030, 504, 253, 240) pairs 529935 group order 6
+negative labels per plane point {7: 24, 14: 24, 21: 1} all 56 line tests passed; six scalars verified
+independent count, schedule 1 548428
+independent count, schedule 2 550930
+independent count, schedule 3 551109

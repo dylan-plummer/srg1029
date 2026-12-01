@@ -1,0 +1,15 @@
+# Testing the transfer from the 1029-vertex graphs to order 189
+
+None of the 134 affine seed graphs in the campaign contains an induced SRG(189,100,55,50). Consequently none of their bordered two-graphs has a regular principal two-graph with Seidel roots 9 and −21 on 190 points **containing the distinguished infinity**. A principal selection omitting infinity is a separate question. Both parameter sets involved in the proposed transfer still have open existence cases.
+
+The 21 label fibres of an affine seed are independent. For an SRG(189,100,55,50), the least eigenvalue is −5, and the Hoffman bound on an independent set is $189\cdot5/(100+5)=9$. Hence a putative induced copy must have nine vertices of every label. Equality in the bound requires each outside vertex to have exactly five neighbours in each nine-set. In fact if $t$ is the indicator of one such independent set, its centered indicator is a $-5$ eigenvector, so $At=5\mathbf1-5t$.
+
+For two different labels the link in the seed joins equal positions and joins distinct positions exactly when their slope is in a specified set of four of the eight directions. Consider any nine-set $T$ of plane positions. For each candidate four-direction set, take all positions having exactly five neighbours in $T$. A nine-point partner exists exactly when nine of those positions have five neighbours in each row indexed by $T$. We exhaust this small integer test by adding the nine incidence counts of selected columns in two halves. The two nine-sets may have common plane coordinates.
+
+The affine group of order 98,784 has 21,225 orbits on the 2,054,455,634 nine-subsets. Every nine-set contains an ordered affine basis since a line contains only seven points. The program maps all such bases to $(0,0),(1,0),(0,1)$ and marks all resulting normalized sets. Stabilizer orders give a separate check by adding orbit lengths. Exactly 1,926 representatives have at least 17 feasible four-direction sets. Under all projective permutations of the eight directions these give 620,158 distinct feasibility lists. For completeness, lists of fewer than 17 can be dropped because every label in every tested schedule needs at least 17 distinct four-direction sets.
+
+The 16 original starters and three additional starters have 120 slope placements each up to the projective linear group. Some presentations give the same seed graph. In all 2,280 presentations **each of the 21 labels** requests a combination of direction sets absent from every feasibility list. Thus even one proposed fibre cannot have the required twenty links.
+
+If a 190-point principal two-graph with those roots contains infinity, isolating infinity and deleting it would give exactly an induced SRG(189,100,55,50) on ordinary points. This proves the stated consequence. The calculation concerns the 134 native affine graphs and makes no assumption about automorphisms of the sought subgraph.
+
+Run `python check.py` in the srg environment to reproduce the census and the final checks. [Run record](check.log) · [Affine census and partner test](nine_sets.cpp) · [Schedule check](check.py)

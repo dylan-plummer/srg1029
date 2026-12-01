@@ -1,0 +1,10 @@
+positive control: hosts are detected for moved admissible lists
+  graph 0 done
+  graph 20 done
+  graph 40 done
+  graph 60 done
+  graph 80 done
+  graph 100 done
+  graph 120 done
+seed graphs 134, labels tested 2814, smallest number of distinct D_ef per label 17, representatives with >= 17 admissible sets 1926, labels that could host a 9-set: 0
+RESULT no label class of any of the 134 seed graphs can host a 9-set: no induced srg(189,100,55,50)

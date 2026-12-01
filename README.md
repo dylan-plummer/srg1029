@@ -1,7 +1,7 @@
 # Strongly regular graphs on 1029 and 1030 vertices
 
 This repository contains graphs, code and a short note (`note/srg1029.pdf`) for the results below
-(Dylan Plummer, 24 November 2026; updated 25 November 2026).
+(Dylan Plummer, 24 November 2026; updated 25 November and 1 December 2026).
 
 ## Results
 
@@ -19,7 +19,7 @@ complements counted once):
 |---|---|---|---|
 | (1029, 500, 235, 250) | 1,040 | 1,134 | 2,174 |
 | (1030, 490, 225, 240) | 58,218,240 | 65,495,520 | 123,713,760 |
-| (1030, 504, 253, 240) | 135,935,346,986,552 | 155,851,176,757,152 | 291,786,523,743,704 |
+| (1030, 504, 253, 240) | 135,935,346,986,552 | 155,851,232,873,030 | 291,786,579,859,582 |
 
 The degree-504 counts break down as follows.
 
@@ -29,6 +29,7 @@ The degree-504 counts break down as follows.
 | parallel lines | 110,235,112,869,600 | 124,014,501,978,300 |
 | triangles | 10,692,159,521,400 | 10,419,905,349,000 |
 | two pencils | 5,180,212,383,360 | 10,360,424,766,720 |
+| radial (1 Dec) | — | 56,115,878 |
 
 ## Construction
 
@@ -84,6 +85,25 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
     counts, and the new-seed totals.
   - The earlier-seed pencil and triangle totals come from the companion's two independent stabilizer counts
     (`counts/affine_switches_20261125/`).
+- **Radial switching (1 Dec).**
+  - Fix a point o. For each direction d choose a set B_d of labels whose images under L_d form a spanning regular
+    subgraph of K7, with every label in exactly four of the eight B_d.
+  - Switching on (E × {o}) ∪ ⋃_d B_d × (line of direction d through o, minus o) gives srg(1030,525,260,275).
+  - Counted family on the 51 new seeds with |Aut| 294: on four labelings B_d is a triangle plus a disjoint 4-cycle,
+    on the other four the complement of one, with equal label sums. There are 548,428, 550,930 and 551,109 balanced
+    choices for the three new schedules, giving 2 · 17 · 1,650,467 = 56,115,878 graphs, each with |Aut| = 6.
+  - Points with 7 and 14 labels: (24,24), so the family is disjoint from all earlier ones.
+  - Conversely, every degree-525 switching set invariant under the scalings about a point is radial.
+  - `counts/radial1030_20261201/` (construction, counts, audit); `code/independent_radial.py` rebuilds it from the text.
+- **No induced srg(189,100,55,50) (1 Dec).**
+  - None of the 134 seed graphs contains an induced srg(189,100,55,50), the complement of the template target
+    (189,88,37,44). So no regular two-graph on 190 points with Seidel eigenvalues 9 and −21 lies in one of the 134
+    two-graphs through ∞.
+  - Proof: Hoffman forces 9 vertices in each label class, each attaining the bound; an exhaustive census of the
+    21,225 affine classes of 9-sets in AG(2,7) shows that no label class can host such a set
+    (`counts/radial1030_20261201/restriction/`).
+  - Independent check (`code/no189/`): Burnside's count of the 21,225 orbits, our own partner test on every orbit
+    representative (lists identical to the census), and the final step read off the stored adjacency of all 134 seeds.
 - **Counts.**
   - The 16 starters, with their eight labellings assigned to the slopes in any order, give 80 non-isomorphic seed
     graphs (|Aut| 294, 882 or 6174) and 80 inequivalent two-graphs.
@@ -123,8 +143,12 @@ A Fourier computation over F7^2 turns each character into a 21×21 block of the 
 - `counts/schedule_trades_20261125/`: the cyclic-schedule search, the 54 new seeds (`graphs/srg1029_affine_new54.g6`),
   example graphs for each new schedule, the counts and their audits (see its `RESULTS.txt`). The 1,134 descendants
   (74 MB) are not stored. `export_deck.py` regenerates them, with a SHA-256 per record in `descendant_index.tsv`.
-- `code/independent_triangle.py`, `code/independent_pencils.py`, `code/independent_new_classes.py`: our independent
-  checks of the new results.
+- `graphs/srg1030_525_260_275_radial.g6`, `graphs/srg1030_504_253_240_radial.g6`: a radial switching and its
+  complement (|Aut| = 6).
+- `counts/radial1030_20261201/`: the radial construction, its counts and audit, and the 189 restriction
+  (`restriction/`).
+- `code/independent_triangle.py`, `code/independent_pencils.py`, `code/independent_new_classes.py`,
+  `code/independent_radial.py`, `code/no189/`: our independent checks of the new results.
 - `verify_all.sh`: runs every check (`PYTHON=... ./verify_all.sh`; needs numpy, networkx and ortools for the template
   search only).
 
