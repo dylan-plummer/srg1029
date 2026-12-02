@@ -1,0 +1,11 @@
+{
+  "title": "Strongly regular graphs with parameters (1029,500,235,250), (1030,490,225,240) and (1030,525,260,275)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Note, graphs and code: a Cayley graph srg(1029,500,235,250) on SmallGroup(1029,13), switchings of the regular two-graph giving srg(1030,490,225,240) and srg(1030,525,260,275), counts of non-isomorphic graphs, and a proof that none of the 134 seed graphs contains an induced srg(189,100,55,50).",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "Cayley graph", "regular two-graph", "switching", "graph6"],
+  "license": "cc-by-4.0"
+}
